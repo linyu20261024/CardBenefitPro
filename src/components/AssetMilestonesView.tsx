@@ -208,7 +208,7 @@ export const AssetMilestonesView: React.FC = () => {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl overflow-x-auto scrollbar-none shrink-0">
+          <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl overflow-x-auto scrollbar-none max-w-full">
             {filteredActivities.length === 0 ? (
               <span className="text-2xs text-slate-400 px-3 py-1">未匹配到银行活动</span>
             ) : (
@@ -236,7 +236,7 @@ export const AssetMilestonesView: React.FC = () => {
           <Landmark className="w-10 h-10 text-slate-400 mx-auto" />
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">暂无银行资产达标活动</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-            当前卡包为空。您可以点击右上角「同步」导入您的数据，或点击下方按钮直接新建一家银行的月日均资产达标活动：
+            当前卡包为空。您可以点击右上角「备份」导入您的数据，或点击下方按钮直接新建一家银行的月日均资产达标活动：
           </p>
           <button
             onClick={() => setIsNewAssetModalOpen(true)}
@@ -334,7 +334,7 @@ export const AssetMilestonesView: React.FC = () => {
 
             {/* Stepped Progress Bar */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs text-slate-300">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-slate-300">
                 <span>月末预测达标进度</span>
                 <span className="font-mono">
                   {metrics.nextTier
@@ -557,25 +557,25 @@ export const AssetMilestonesView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleSaveAssetEdit}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full shadow-2xl animate-in fade-in zoom-in-95 max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
-                <Edit2 className="w-4 h-4 text-amber-500" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <Edit2 className="w-4 h-4 text-amber-500 shrink-0" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white truncate">
                   修改 {editingAssetActivity.bank} 资产达标规则
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingAssetActivity(null)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-semibold"
+                className="text-slate-400 hover:text-slate-600 text-sm font-semibold p-1.5 shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">银行名称</label>
@@ -669,10 +669,10 @@ export const AssetMilestonesView: React.FC = () => {
                   {editingAssetActivity.tiers.map((tier, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700"
+                      className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700"
                     >
-                      <span className="text-2xs font-mono text-slate-400 w-8">#{idx + 1}</span>
-                      <div className="w-28">
+                      <span className="text-2xs font-mono text-slate-400 w-6 shrink-0">#{idx + 1}</span>
+                      <div className="w-24 sm:w-28 shrink-0">
                         <NumericInput
                           min={0}
                           value={tier.threshold}
@@ -685,20 +685,7 @@ export const AssetMilestonesView: React.FC = () => {
                           className="w-full px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
                         />
                       </div>
-                      <div className="flex-1">
-                        <input
-                          type="text"
-                          value={tier.label}
-                          onChange={e => {
-                            const updated = [...editingAssetActivity.tiers];
-                            updated[idx] = { ...updated[idx], label: e.target.value };
-                            setEditingAssetActivity({ ...editingAssetActivity, tiers: updated });
-                          }}
-                          placeholder="奖励说明 (如 40微信立减金)"
-                          className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
-                        />
-                      </div>
-                      <div className="w-20">
+                      <div className="w-20 shrink-0 sm:order-4">
                         <NumericInput
                           min={0}
                           value={tier.reward}
@@ -718,18 +705,31 @@ export const AssetMilestonesView: React.FC = () => {
                             const updated = editingAssetActivity.tiers.filter((_, i) => i !== idx);
                             setEditingAssetActivity({ ...editingAssetActivity, tiers: updated });
                           }}
-                          className="text-slate-400 hover:text-rose-500 p-1"
+                          className="text-slate-400 hover:text-rose-500 p-1 ml-auto sm:ml-0 shrink-0 sm:order-5"
                         >
                           ✕
                         </button>
                       )}
+                      <div className="w-full sm:w-auto sm:flex-1 min-w-0 sm:order-3">
+                        <input
+                          type="text"
+                          value={tier.label}
+                          onChange={e => {
+                            const updated = [...editingAssetActivity.tiers];
+                            updated[idx] = { ...updated[idx], label: e.target.value };
+                            setEditingAssetActivity({ ...editingAssetActivity, tiers: updated });
+                          }}
+                          placeholder="奖励说明 (如 40微信立减金)"
+                          className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setEditingAssetActivity(null)}
@@ -739,7 +739,7 @@ export const AssetMilestonesView: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2.5 min-h-[40px] text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg"
+                className="flex-1 sm:flex-initial px-4 py-2.5 min-h-[40px] text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg"
               >
                 保存规则修改
               </button>
@@ -753,20 +753,20 @@ export const AssetMilestonesView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleCreateAssetActivity}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full shadow-2xl animate-in fade-in zoom-in-95 max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">新增银行月日均资产活动</h3>
               <button
                 type="button"
                 onClick={() => setIsNewAssetModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-semibold"
+                className="text-slate-400 hover:text-slate-600 text-sm font-semibold p-1.5"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">银行名称</label>
@@ -848,10 +848,10 @@ export const AssetMilestonesView: React.FC = () => {
                   {newTiers.map((tier, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700"
+                      className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700"
                     >
-                      <span className="text-2xs font-mono text-slate-400 w-8">#{idx + 1}</span>
-                      <div className="w-28">
+                      <span className="text-2xs font-mono text-slate-400 w-6 shrink-0">#{idx + 1}</span>
+                      <div className="w-24 sm:w-28 shrink-0">
                         <NumericInput
                           min={0}
                           value={tier.threshold}
@@ -864,20 +864,7 @@ export const AssetMilestonesView: React.FC = () => {
                           className="w-full px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
                         />
                       </div>
-                      <div className="flex-1">
-                        <input
-                          type="text"
-                          value={tier.label}
-                          onChange={e => {
-                            const updated = [...newTiers];
-                            updated[idx] = { ...updated[idx], label: e.target.value };
-                            setNewTiers(updated);
-                          }}
-                          placeholder="说明 (如 40立减金)"
-                          className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
-                        />
-                      </div>
-                      <div className="w-20">
+                      <div className="w-20 shrink-0 sm:order-4">
                         <NumericInput
                           min={0}
                           value={tier.reward}
@@ -894,18 +881,31 @@ export const AssetMilestonesView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setNewTiers(newTiers.filter((_, i) => i !== idx))}
-                          className="text-slate-400 hover:text-rose-500 p-1"
+                          className="text-slate-400 hover:text-rose-500 p-1 ml-auto sm:ml-0 shrink-0 sm:order-5"
                         >
                           ✕
                         </button>
                       )}
+                      <div className="w-full sm:w-auto sm:flex-1 min-w-0 sm:order-3">
+                        <input
+                          type="text"
+                          value={tier.label}
+                          onChange={e => {
+                            const updated = [...newTiers];
+                            updated[idx] = { ...updated[idx], label: e.target.value };
+                            setNewTiers(updated);
+                          }}
+                          placeholder="说明 (如 40立减金)"
+                          className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setIsNewAssetModalOpen(false)}
@@ -915,7 +915,7 @@ export const AssetMilestonesView: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2.5 min-h-[40px] text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg"
+                className="flex-1 sm:flex-initial px-4 py-2.5 min-h-[40px] text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg"
               >
                 创建银行资产活动
               </button>

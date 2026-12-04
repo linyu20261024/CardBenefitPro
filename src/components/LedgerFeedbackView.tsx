@@ -410,8 +410,8 @@ export const LedgerFeedbackView: React.FC = () => {
 
       {/* Filter & Action bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <div className="flex flex-wrap items-center gap-2 flex-1">
-          <div className="relative flex-1 min-w-[200px] max-w-sm">
+        <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+          <div className="relative w-full sm:w-auto sm:flex-1 sm:min-w-[200px] sm:max-w-sm">
             <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -624,7 +624,7 @@ export const LedgerFeedbackView: React.FC = () => {
           <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
             {filteredRules.length === 0 ? (
               <div className="py-10 px-4 text-center text-xs text-slate-400">
-                暂无用卡规则。您可以点击右上角「同步」导入您的 JSON 数据，或点击「添加新用卡规则」。
+                暂无用卡规则。您可以点击右上角「备份」导入您的 JSON 数据，或点击「添加新用卡规则」。
               </div>
             ) : (
               filteredRules.map(rule => {
@@ -767,7 +767,7 @@ export const LedgerFeedbackView: React.FC = () => {
                 {filteredRules.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="py-12 text-center text-slate-400 font-sans">
-                      暂无用卡规则。您可以点击右上角「同步」导入您的 JSON 数据，或点击「+ 新增规则」添加。
+                      暂无用卡规则。您可以点击右上角「备份」导入您的 JSON 数据，或点击「+ 新增规则」添加。
                     </td>
                   </tr>
                 ) : (
@@ -957,9 +957,9 @@ export const LedgerFeedbackView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleAddFeedbackSubmit}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-md w-full shadow-2xl animate-in fade-in max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">登记一笔实测消费与优惠</h3>
               <button
                 type="button"
@@ -970,7 +970,7 @@ export const LedgerFeedbackView: React.FC = () => {
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               {(state.activities.length > 0 || state.rewardActivities.length > 0 || state.rules.length > 0) && (
                 <div>
                   <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">
@@ -1097,7 +1097,7 @@ export const LedgerFeedbackView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setIsAddFeedbackOpen(false)}
@@ -1121,9 +1121,9 @@ export const LedgerFeedbackView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleUpdateFeedbackSubmit}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-md w-full shadow-2xl animate-in fade-in max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">修改实测消费记录</h3>
               <button
                 type="button"
@@ -1134,7 +1134,7 @@ export const LedgerFeedbackView: React.FC = () => {
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               <div>
                 <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">活动 / 规则名称</label>
                 <input
@@ -1226,7 +1226,7 @@ export const LedgerFeedbackView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setEditingFeedback(null)}
@@ -1250,16 +1250,16 @@ export const LedgerFeedbackView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleUpdateRuleSubmit}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full shadow-2xl animate-in fade-in max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                   <Edit2 className="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">修改用卡规则与限额</h3>
-                  <p className="text-3xs text-slate-400">调整卡片规则、生效时段及使用频次限制</p>
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white truncate">修改用卡规则与限额</h3>
+                  <p className="text-3xs text-slate-400 truncate">调整卡片规则、生效时段及使用频次限制</p>
                 </div>
               </div>
               <button
@@ -1268,13 +1268,13 @@ export const LedgerFeedbackView: React.FC = () => {
                   setEditingRule(null);
                   setEditRuleData(null);
                 }}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-semibold p-1"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-semibold p-1.5 shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3.5 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3.5 text-xs min-w-0">
               {/* Rule Name */}
               <div>
                 <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">规则名称</label>
@@ -1409,12 +1409,12 @@ export const LedgerFeedbackView: React.FC = () => {
 
               {/* Time Window Section */}
               <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-2 border border-slate-100 dark:border-slate-800">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <label className="text-slate-700 dark:text-slate-300 font-semibold flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-indigo-500" />
                     <span>生效时段限制 (HH:mm)</span>
                   </label>
-                  <div className="flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setEditRuleData({ ...editRuleData, start: '00:00', end: '23:59' })}
@@ -1602,12 +1602,12 @@ export const LedgerFeedbackView: React.FC = () => {
 
               {/* Date Validity */}
               <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-2 border border-slate-100 dark:border-slate-800">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <label className="text-slate-700 dark:text-slate-300 font-semibold flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-indigo-500" />
                     <span>活动有效起止日期</span>
                   </label>
-                  <div className="flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -1689,7 +1689,7 @@ export const LedgerFeedbackView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => {
@@ -1701,7 +1701,7 @@ export const LedgerFeedbackView: React.FC = () => {
                     setTimeout(() => setToastMsg(null), 3000);
                   }
                 }}
-                className="px-3 py-1.5 text-xs text-rose-600 hover:text-rose-700 font-medium"
+                className="px-3 py-2 text-xs text-rose-600 hover:text-rose-700 font-medium min-h-[40px]"
               >
                 删除此规则
               </button>
@@ -1712,13 +1712,13 @@ export const LedgerFeedbackView: React.FC = () => {
                     setEditingRule(null);
                     setEditRuleData(null);
                   }}
-                  className="px-4 py-2 text-xs text-slate-600 dark:text-slate-400"
+                  className="px-4 py-2 text-xs text-slate-600 dark:text-slate-400 min-h-[40px]"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs"
+                  className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs min-h-[40px]"
                 >
                   保存修改
                 </button>
@@ -1733,20 +1733,20 @@ export const LedgerFeedbackView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleAddRuleSubmit}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full shadow-2xl animate-in fade-in max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">添加新卡片优惠规则</h3>
               <button
                 type="button"
                 onClick={() => setIsAddRuleOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-slate-600 p-1.5"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3.5 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3.5 text-xs min-w-0">
               <div>
                 <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">规则名称</label>
                 <input
@@ -1879,12 +1879,12 @@ export const LedgerFeedbackView: React.FC = () => {
 
               {/* Time Window */}
               <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-2 border border-slate-100 dark:border-slate-800">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <label className="text-slate-700 dark:text-slate-300 font-semibold flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-indigo-500" />
                     <span>生效时段起止</span>
                   </label>
-                  <div className="flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setNewRuleData({ ...newRuleData, start: '00:00', end: '23:59' })}
@@ -2050,12 +2050,12 @@ export const LedgerFeedbackView: React.FC = () => {
 
               {/* Date Validity */}
               <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-2 border border-slate-100 dark:border-slate-800">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <label className="text-slate-700 dark:text-slate-300 font-semibold flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-indigo-500" />
                     <span>活动有效起止日期</span>
                   </label>
-                  <div className="flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -2136,17 +2136,17 @@ export const LedgerFeedbackView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setIsAddRuleOpen(false)}
-                className="px-4 py-2 text-xs text-slate-600 dark:text-slate-400"
+                className="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400 min-h-[40px]"
               >
                 取消
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-bold text-white bg-slate-900 dark:bg-white dark:text-slate-900 rounded-lg"
+                className="flex-1 sm:flex-initial px-5 py-2.5 text-xs font-bold text-white bg-slate-900 dark:bg-white dark:text-slate-900 rounded-lg min-h-[40px]"
               >
                 添加至规则库
               </button>

@@ -392,7 +392,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
                 className="w-full pl-7 pr-3 py-1.5 sm:py-2.5 text-lg sm:text-xl font-bold font-mono tracking-tight text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
               />
             </div>
-            <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 flex-1 py-0.5">
+            <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 flex-1 min-w-0 py-0.5">
               {QUICK_AMOUNTS.map(item => (
                 <button
                   key={item.label}
@@ -417,7 +417,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
             <span>消费场景</span>
             <span className="sm:hidden text-2xs text-slate-400 font-mono">横滑切换 →</span>
           </div>
-          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 py-0.5">
+          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 py-0.5 max-w-full">
             {SCENES.map(sc => (
               <button
                 key={sc.id}
@@ -441,7 +441,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
             <span>支付渠道 / 平台</span>
             <span className="sm:hidden text-2xs text-slate-400 font-mono">横滑切换 →</span>
           </div>
-          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 py-0.5">
+          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 py-0.5 max-w-full">
             {CHANNELS.map(ch => (
               <button
                 key={ch.id}
@@ -460,9 +460,9 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
         </div>
 
         {/* Row 4: CardType & Bank Filter - Compact */}
-        <div className="flex flex-col gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5">
+        <div className="flex flex-col gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs min-w-0">
+          <div className="flex items-center justify-between gap-2 flex-wrap min-w-0">
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5 min-w-0 max-w-full">
               <span className="font-semibold text-slate-700 dark:text-slate-300 shrink-0">卡种体系:</span>
               {CARD_TYPE_FILTERS.map(ct => (
                 <button
@@ -484,7 +484,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5 min-w-0 max-w-full">
             <span className="font-semibold text-slate-700 dark:text-slate-300 shrink-0">机构:</span>
             {availableBanks.map(b => (
               <button
@@ -560,7 +560,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
 
               {/* Main recommendation title & money metrics */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
-                <div className="lg:col-span-7 space-y-2">
+                <div className="lg:col-span-7 space-y-2 min-w-0">
                   <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white leading-snug">
                     {bestPick.name}
                   </h2>
@@ -586,7 +586,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
                 </div>
 
                 {/* Right side savings box */}
-                <div className="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-xl p-3.5 sm:p-5 border border-white/15 space-y-2.5 sm:space-y-3">
+                <div className="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-xl p-3.5 sm:p-5 border border-white/15 space-y-2.5 sm:space-y-3 min-w-0">
                   <div className="flex items-baseline justify-between">
                     <span className="text-xs text-slate-300">综合预估总收益</span>
                     <span className="text-xl sm:text-3xl font-extrabold font-mono tabular-nums text-emerald-400">
@@ -855,8 +855,8 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
       {/* Record Confirmation Modal */}
       {recordModalData && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-md w-full shadow-2xl animate-in fade-in zoom-in-95 max-h-[88dvh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 确认采纳并记录优惠使用
               </h3>
@@ -868,7 +868,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               <div className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl space-y-1.5">
                 <div className="font-semibold text-slate-900 dark:text-white text-sm">
                   {recordModalData.result.name}
@@ -1044,7 +1044,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({ onOpenSy
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setRecordModalData(null)}

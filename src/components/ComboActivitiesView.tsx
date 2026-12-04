@@ -1293,8 +1293,8 @@ export const ComboActivitiesView: React.FC = () => {
       {/* Quick Spend Modal */}
       {quickSpendModal && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-md w-full shadow-2xl animate-in fade-in zoom-in-95 max-h-[88dvh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">增加活动消费记录</h3>
               <button
                 onClick={() => setQuickSpendModal(null)}
@@ -1304,7 +1304,7 @@ export const ComboActivitiesView: React.FC = () => {
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               <div className="text-slate-500 dark:text-slate-400">
                 活动项目：<span className="font-semibold text-slate-900 dark:text-white">{quickSpendModal.targetActivity}</span>
               </div>
@@ -1418,7 +1418,7 @@ export const ComboActivitiesView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setQuickSpendModal(null)}
@@ -1443,26 +1443,26 @@ export const ComboActivitiesView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleSaveTierRewards}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full shadow-2xl animate-in fade-in zoom-in-95 max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-emerald-500" />
-                <div>
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <Award className="w-4 h-4 text-emerald-500 shrink-0" />
+                <div className="min-w-0">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">登记活动阶梯收益</h3>
-                  <p className="text-2xs text-slate-400">{tierRewardModal.activity.name}</p>
+                  <p className="text-2xs text-slate-400 truncate">{tierRewardModal.activity.name}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setTierRewardModal(null)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-semibold p-1.5"
+                className="text-slate-400 hover:text-slate-600 text-sm font-semibold p-1.5 shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3 text-xs max-h-[58dvh] overflow-y-auto pr-1">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               {tierRewardModal.tiers.map((tier, idx) => (
                 <div
                   key={tier.id || idx}
@@ -1576,7 +1576,7 @@ export const ComboActivitiesView: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setTierRewardModal(null)}
@@ -1600,9 +1600,9 @@ export const ComboActivitiesView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleSaveMilestoneEdit}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full shadow-2xl animate-in fade-in zoom-in-95 max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <div className="flex items-center gap-2">
                 <Edit2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">修改阶梯达标活动规则</h3>
@@ -1610,13 +1610,13 @@ export const ComboActivitiesView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEditingMilestone(null)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-semibold"
+                className="text-slate-400 hover:text-slate-600 text-sm font-semibold p-1.5"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               <div>
                 <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">活动名称</label>
                 <input
@@ -1839,9 +1839,9 @@ export const ComboActivitiesView: React.FC = () => {
 
                 <div className="space-y-2">
                   {editingMilestone.tiers.map((tier, idx) => (
-                    <div key={tier.id || idx} className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-                      <span className="text-2xs font-mono text-slate-400 w-8">#{idx + 1}</span>
-                      <div className="w-24">
+                    <div key={tier.id || idx} className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                      <span className="text-2xs font-mono text-slate-400 w-6 shrink-0">#{idx + 1}</span>
+                      <div className="w-24 shrink-0">
                         <NumericInput
                           min={0}
                           value={tier.target}
@@ -1854,20 +1854,7 @@ export const ComboActivitiesView: React.FC = () => {
                           className="w-full px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
                         />
                       </div>
-                      <div className="flex-1">
-                        <input
-                          type="text"
-                          value={tier.rewardName}
-                          onChange={e => {
-                            const updated = [...editingMilestone.tiers];
-                            updated[idx] = { ...updated[idx], rewardName: e.target.value };
-                            setEditingMilestone({ ...editingMilestone, tiers: updated });
-                          }}
-                          placeholder="奖励名称 (如 15元 / 抽奖1次)"
-                          className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
-                        />
-                      </div>
-                      <div className="w-20">
+                      <div className="w-20 shrink-0 sm:order-4">
                         <NumericInput
                           min={0}
                           value={tier.estimatedReward}
@@ -1887,28 +1874,41 @@ export const ComboActivitiesView: React.FC = () => {
                             const updated = editingMilestone.tiers.filter((_, i) => i !== idx);
                             setEditingMilestone({ ...editingMilestone, tiers: updated });
                           }}
-                          className="text-slate-400 hover:text-rose-500 p-1"
+                          className="text-slate-400 hover:text-rose-500 p-1 ml-auto sm:ml-0 shrink-0 sm:order-5"
                         >
                           ✕
                         </button>
                       )}
+                      <div className="w-full sm:w-auto sm:flex-1 min-w-0 sm:order-3">
+                        <input
+                          type="text"
+                          value={tier.rewardName}
+                          onChange={e => {
+                            const updated = [...editingMilestone.tiers];
+                            updated[idx] = { ...updated[idx], rewardName: e.target.value };
+                            setEditingMilestone({ ...editingMilestone, tiers: updated });
+                          }}
+                          placeholder="奖励名称 (如 15元 / 抽奖1次)"
+                          className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded"
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setEditingMilestone(null)}
-                className="px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+                className="px-4 py-2.5 min-h-[40px] text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
               >
                 取消
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg"
+                className="flex-1 sm:flex-initial px-4 py-2.5 min-h-[40px] text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg"
               >
                 保存规则修改
               </button>
@@ -1922,9 +1922,9 @@ export const ComboActivitiesView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleSaveComboEdit}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full shadow-2xl animate-in fade-in zoom-in-95 max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <div className="flex items-center gap-2">
                 <Edit2 className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">修改组合连击活动规则</h3>
@@ -1932,13 +1932,13 @@ export const ComboActivitiesView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEditingCombo(null)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-semibold"
+                className="text-slate-400 hover:text-slate-600 text-sm font-semibold p-1.5"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs min-w-0">
               <div>
                 <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">活动名称</label>
                 <input
@@ -2134,17 +2134,17 @@ export const ComboActivitiesView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setEditingCombo(null)}
-                className="px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+                className="px-4 py-2.5 min-h-[40px] text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
               >
                 取消
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 rounded-lg"
+                className="flex-1 sm:flex-initial px-4 py-2.5 min-h-[40px] text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 rounded-lg"
               >
                 保存组合规则
               </button>
@@ -2158,19 +2158,20 @@ export const ComboActivitiesView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
           <form
             onSubmit={handleCreateActivity}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full shadow-2xl animate-in fade-in zoom-in-95 max-h-[88dvh] flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 pt-4 pb-3 shrink-0">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">添加新达标活动</h3>
               <button
                 type="button"
                 onClick={() => setIsNewActivityOpen(false)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-semibold"
+                className="text-slate-400 hover:text-slate-600 text-sm font-semibold p-1.5"
               >
                 ✕
               </button>
             </div>
 
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-4 min-w-0">
             {/* Quick Templates */}
             <div>
               <label className="block text-2xs font-semibold text-slate-500 mb-1">选择预设模板</label>
@@ -2363,8 +2364,8 @@ export const ComboActivitiesView: React.FC = () => {
                 <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">阶梯奖励设置</label>
                 <div className="space-y-2">
                   {newActivityTiers.map((tier, idx) => (
-                    <div key={idx} className="flex items-center gap-2">
-                      <span className="text-2xs text-slate-400 font-mono w-10">档位{idx + 1}</span>
+                    <div key={idx} className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2 sm:p-0 rounded-lg bg-slate-50 sm:bg-transparent dark:bg-slate-800/60 sm:dark:bg-transparent border border-slate-200 sm:border-0 dark:border-slate-700">
+                      <span className="text-2xs text-slate-400 font-mono w-9 shrink-0">档位{idx + 1}</span>
                       <NumericInput
                         min={0}
                         placeholder="门槛(元)"
@@ -2374,18 +2375,7 @@ export const ComboActivitiesView: React.FC = () => {
                           updated[idx] = { ...updated[idx], target: val };
                           setNewActivityTiers(updated);
                         }}
-                        className="w-24 px-2 py-1.5 font-mono text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"
-                      />
-                      <input
-                        type="text"
-                        placeholder="奖励说明"
-                        value={tier.rewardName}
-                        onChange={e => {
-                          const updated = [...newActivityTiers];
-                          updated[idx] = { ...updated[idx], rewardName: e.target.value };
-                          setNewActivityTiers(updated);
-                        }}
-                        className="flex-1 px-2 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"
+                        className="w-24 shrink-0 px-2 py-1.5 font-mono text-xs bg-white sm:bg-slate-50 dark:bg-slate-900 sm:dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"
                       />
                       <NumericInput
                         min={0}
@@ -2396,17 +2386,28 @@ export const ComboActivitiesView: React.FC = () => {
                           updated[idx] = { ...updated[idx], estimatedReward: val };
                           setNewActivityTiers(updated);
                         }}
-                        className="w-20 px-2 py-1.5 font-mono text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"
+                        className="w-20 shrink-0 sm:order-4 px-2 py-1.5 font-mono text-xs bg-white sm:bg-slate-50 dark:bg-slate-900 sm:dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"
                       />
                       {newActivityTiers.length > 1 && (
                         <button
                           type="button"
                           onClick={() => setNewActivityTiers(newActivityTiers.filter((_, i) => i !== idx))}
-                          className="text-slate-400 hover:text-rose-500 p-1"
+                          className="text-slate-400 hover:text-rose-500 p-1 ml-auto sm:ml-0 shrink-0 sm:order-5"
                         >
                           ✕
                         </button>
                       )}
+                      <input
+                        type="text"
+                        placeholder="奖励说明"
+                        value={tier.rewardName}
+                        onChange={e => {
+                          const updated = [...newActivityTiers];
+                          updated[idx] = { ...updated[idx], rewardName: e.target.value };
+                          setNewActivityTiers(updated);
+                        }}
+                        className="w-full sm:w-auto sm:flex-1 min-w-0 sm:order-3 px-2 py-1.5 text-xs bg-white sm:bg-slate-50 dark:bg-slate-900 sm:dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg"
+                      />
                     </div>
                   ))}
                   <button
@@ -2424,18 +2425,19 @@ export const ComboActivitiesView: React.FC = () => {
                 </div>
               </div>
             </div>
+            </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 px-4 sm:px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setIsNewActivityOpen(false)}
-                className="px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+                className="px-4 py-2.5 min-h-[40px] text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
               >
                 取消
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg"
+                className="flex-1 sm:flex-initial px-4 py-2.5 min-h-[40px] text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg"
               >
                 确认创建
               </button>

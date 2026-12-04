@@ -37,7 +37,7 @@ export default function App() {
 
   return (
     <CardBenefitProvider>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+      <div className="min-h-screen w-full overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
         {/* Navigation Bar compliant with Top Bar Contract */}
         <Header
           activeTab={activeTab}
@@ -48,7 +48,7 @@ export default function App() {
         />
 
         {/* Main Content Viewport */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-8 pb-24 md:pb-8">
+        <main className="flex-1 min-w-0 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-8 pb-24 md:pb-8">
           {activeTab === 'recommend' && <RecommendationView onOpenSyncModal={() => setIsSyncModalOpen(true)} />}
           {activeTab === 'dashboard' && <DashboardView />}
           {activeTab === 'combos' && <ComboActivitiesView />}

@@ -12,8 +12,10 @@
     font-variant-numeric: tabular-nums;
   }
 
-  html {
+  html, body {
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+    max-width: 100%;
   }
 }
 
